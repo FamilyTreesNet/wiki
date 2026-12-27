@@ -149,8 +149,8 @@
     queueDarkFix();
   }
 
-  // Every page but the home page ends with a link to it. The wiki and the heijns pages set param.footer to
-  // heyns/footer.html, the line from Heins to Larry, and have that instead.
+  // Every page but the home page ends with a link to it. The wiki, the heijns pages and the pages that footer links to
+  // set param.footer to heyns/footer.html, the line from Heins to Larry, and have that instead.
   // localsite.js loads navigation.js, which adds param.footer, only for pages with a header or map.
   // Elsewhere, add the footer here once the page has loaded, unless one is already there.
   var homeFooter = `
