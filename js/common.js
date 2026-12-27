@@ -149,17 +149,30 @@
     queueDarkFix();
   }
 
+  // Every page but the home page ends with a link to it. The wiki and the heijns pages set param.footer to
+  // heyns/footer.html, the line from Heins to Larry, and have that instead.
   // localsite.js loads navigation.js, which adds param.footer, only for pages with a header or map.
-  // Elsewhere, add param.footer here once the page has loaded, unless a footer is already there.
+  // Elsewhere, add the footer here once the page has loaded, unless one is already there.
+  var homeFooter = `
+<div style="clear:both; border-top:1px solid #ccc; margin-top:40px">
+  <div class="content contentpadding">
+    <a href="/">FamilyTrees.net</a>
+    <div style="float:right"><a href="https://github.com/familytreesnet/">Edit on GitHub</a></div>
+    <br><br>
+  </div>
+</div>`;
+
   function addFooter() {
     var src = window.param && window.param.footer;
-    if (!src || document.querySelector('#main-footer, #local-footer')) return;
-    fetch(src).then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
-      if (!text || document.querySelector('#main-footer, #local-footer')) return;
+    if (!src && /^\/($|index\.html$|heijns\/)/.test(location.pathname)) return;
+    if (document.querySelector('#main-footer, #local-footer')) return;
+    var text = src ? fetch(src).then(function (r) { return r.ok ? r.text() : ''; }) : Promise.resolve(homeFooter);
+    text.then(function (html) {
+      if (!html || document.querySelector('#main-footer, #local-footer')) return;
       var footer = document.createElement('div');
       footer.id = 'local-footer';
       footer.className = 'flexfooter noprint';
-      footer.innerHTML = text;
+      footer.innerHTML = html;
       document.body.appendChild(footer);
     }).catch(function () {});
   }
