@@ -3,6 +3,7 @@
 //   <script src="/wiki/js/common.js"></script>
 // With localsite, the dark/light toggle uses localsite's toggleDarkMode() and sitelook cookie.
 // Without it, this file adds a plain dark style and keeps the same sitelook cookie.
+// Either way, pages are dark until the visitor picks light.
 
 (function () {
   var css = `
@@ -67,7 +68,9 @@
 
     if (!hasLocalsite()) {
       document.documentElement.classList.add('plainDark');
-      if (savedLook() === 'dark') document.body.classList.add('dark');
+      var look = savedLook();
+      var light = look === 'light' || look === 'computer' && !matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!light) document.body.classList.add('dark');
     }
 
     var box = document.createElement('div');
